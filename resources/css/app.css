@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Pindai view dan JS untuk class Tailwind yang dipakai */
+@source "../../app/Views";
+@source "../../public/assets/js";
+
+/* =====================================================================
+   TEMA: putih bersih + hijau (selaras logo) + efek melayang
+   ===================================================================== */
+@theme {
+    --color-emerald-50: #effaf1;
+    --color-emerald-100: #d6f1dc;
+    --color-emerald-200: #b0e2bb;
+    --color-emerald-300: #7fcb92;
+    --color-emerald-400: #4fae69;
+    --color-emerald-500: #2f934e;
+    --color-emerald-600: #237b40;
+    --color-emerald-700: #1d6735;
+    --color-emerald-800: #17562c;
+    --color-emerald-900: #114122;
+    --color-emerald-950: #0b2d17;
+}
+
+:root {
+    --edge: rgba(23, 86, 44, 0.12);
+    --glass: rgba(255, 255, 255, 0.82);
+    /* Bayangan berlapis: terlihat melayang di atas, bawah, kiri, dan kanan */
+    --float:
+        0 0 0 1px rgba(23, 86, 44, 0.06),
+        0 2px 4px rgba(17, 65, 34, 0.05),
+        0 10px 24px rgba(17, 65, 34, 0.09),
+        0 24px 48px -8px rgba(17, 65, 34, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --float-hover:
+        0 0 0 1px rgba(23, 86, 44, 0.1),
+        0 4px 8px rgba(17, 65, 34, 0.07),
+        0 16px 32px rgba(17, 65, 34, 0.12),
+        0 32px 60px -8px rgba(17, 65, 34, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+body {
+    background-color: #eef4ef;
+    background-image:
+        radial-gradient(46rem 30rem at 0% 0%, rgba(176, 226, 187, 0.5), transparent 65%),
+        radial-gradient(40rem 28rem at 100% 100%, rgba(214, 241, 220, 0.8), transparent 65%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Kartu, sidebar, bar atas: melayang */
+.bg-white {
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--float);
+}
+
+/* Cincin tipis dari class ring bawaan diganti oleh bayangan di atas */
+.ring-stone-200 {
+    --tw-ring-color: var(--edge);
+}
+
+article.bg-white {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+    article.bg-white:hover {
+        box-shadow: var(--float-hover);
+        transform: translateY(-2px);
+    }
+}
+
+/* Modal: hampir solid, bayangan lebih dalam */
+#confirm-modal > div,
+#guest-modal > div {
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 30px 80px rgba(11, 45, 23, 0.3), 0 0 0 1px var(--edge);
+}
+
+/* Tombol utama: sedikit terangkat */
+.bg-emerald-800 {
+    box-shadow: 0 4px 12px rgba(23, 86, 44, 0.28);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-emerald-700);
+}
+
+tbody tr:hover {
+    background-color: rgba(239, 250, 241, 0.8);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .bg-white { background-color: rgba(255, 255, 255, 0.96); }
+}
