@@ -98,11 +98,11 @@ class GuestbookService
         // Peringatan nama kembar: tahan penyimpanan sampai user menegaskan.
         if ($guestData['name'] !== ''
             && empty($input['confirm_duplicate'])
-            && $this->guests->nameExists($eventId, $guestData['name'])) {
+            && $this->guests->nameExists($eventId, $guestData['name'], null, $guestData['village'])) {
             return [
                 'success'   => false,
                 'duplicate' => true,
-                'errors'    => ['name' => 'Nama yang sama sudah tercatat di acara ini. Simpan lagi jika memang orang berbeda.'],
+                'errors'    => ['name' => 'Nama dan desa yang sama sudah tercatat di acara ini. Simpan lagi jika memang orang berbeda.'],
             ];
         }
 
@@ -178,11 +178,11 @@ class GuestbookService
 
         if ($data['name'] !== ''
             && empty($input['confirm_duplicate'])
-            && $this->guests->nameExists((int) $guest->event_id, $data['name'], $guestId)) {
+            && $this->guests->nameExists((int) $guest->event_id, $data['name'], $guestId, $data['village'])) {
             return [
                 'success'   => false,
                 'duplicate' => true,
-                'errors'    => ['name' => 'Nama yang sama sudah tercatat di acara ini. Simpan lagi jika memang orang berbeda.'],
+                'errors'    => ['name' => 'Nama dan desa yang sama sudah tercatat di acara ini. Simpan lagi jika memang orang berbeda.'],
             ];
         }
 

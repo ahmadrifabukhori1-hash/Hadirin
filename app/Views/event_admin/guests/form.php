@@ -20,7 +20,7 @@ $inputClass = 'w-full rounded-lg border border-stone-300 px-4 py-3 text-base foc
     <?php if (session()->getFlashdata('duplicate')): ?>
         <label class="flex items-start gap-3 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">
             <input type="checkbox" name="confirm_duplicate" value="1" class="mt-1 h-5 w-5">
-            <span>Nama ini sudah tercatat di acara ini. Centang jika memang orang berbeda, lalu simpan lagi.</span>
+            <span>Nama dan desa ini sudah tercatat di acara ini. Centang jika memang orang berbeda, lalu simpan lagi.</span>
         </label>
     <?php endif; ?>
 

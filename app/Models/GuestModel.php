@@ -153,9 +153,18 @@ class GuestModel extends Model
     /**
      * Untuk peringatan nama kembar di acara yang sama (hanya peringatan, bukan penolakan).
      */
-    public function nameExists(int $eventId, string $name, ?int $excludeId = null): bool
+    public function nameExists(int $eventId, string $name, ?int $excludeId = null, ?string $village = null): bool
     {
         $builder = $this->where('event_id', $eventId)->where('name', trim($name));
+
+        // Nama sama tapi desa berbeda dianggap orang berbeda. Desa kosong dibandingkan dengan desa kosong.
+        $village = trim((string) $village);
+
+        if ($village === '') {
+            $builder->groupStart()->where('village', null)->orWhere('village', '')->groupEnd();
+        } else {
+            $builder->where('village', $village);
+        }
 
         if ($excludeId !== null) {
             $builder->where('id !=', $excludeId);
